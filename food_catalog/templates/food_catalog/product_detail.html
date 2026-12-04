@@ -1,0 +1,85 @@
+
+{% extends 'food_catalog/base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ product.name }}</h1>
+
+<div class="product">
+    <p><strong>ID:</strong> {{ product.id }}</p>
+
+    <p>
+        <strong>Описание:</strong>
+        {{ product.description }}
+    </p>
+
+    <p>
+        <strong>Цена:</strong>
+        {{ product.price }} ₽
+    </p>
+
+    <p>
+        <strong>Количество:</strong>
+        {{ product.quantity }}
+    </p>
+
+    <p>
+        <strong>Категория:</strong>
+        {{ product.category.name }}
+    </p>
+
+    <p>
+        <strong>Описание категории:</strong>
+        {{ product.category.description|default:"Нет описания" }}
+    </p>
+
+    <p>
+        <strong>Производитель:</strong>
+        {{ product.manufacturer.name }}
+    </p>
+
+    <p>
+        <strong>Страна производителя:</strong>
+        {{ product.manufacturer.country }}
+    </p>
+
+    <p>
+        <strong>Email производителя:</strong>
+        {{ product.manufacturer.email|default:"Не указан" }}
+    </p>
+
+    <p>
+        <strong>Срок годности:</strong>
+        {{ product.expiration_date }}
+    </p>
+
+    <p>
+        <strong>Дата добавления:</strong>
+        {{ product.created_at|date:"d.m.Y H:i" }}
+    </p>
+
+    <p>
+        <strong>Наличие:</strong>
+        {% if product.is_available %}
+            Да
+        {% else %}
+            Нет
+        {% endif %}
+    </p>
+</div>
+
+<a href="{% url 'product_update' product.pk %}">
+    Редактировать
+</a>
+
+<a href="{% url 'product_delete' product.pk %}">
+    Удалить
+</a>
+
+<p>
+    <a href="{% url 'product_list' %}">
+        ← Вернуться к каталогу
+    </a>
+</p>
+{% endblock %}

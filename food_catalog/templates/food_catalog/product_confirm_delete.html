@@ -1,0 +1,22 @@
+
+{% extends 'food_catalog/base.html' %}
+
+{% block content %}
+<h1>Удаление продукта</h1>
+
+<p>
+    Вы действительно хотите удалить
+    <strong>{{ product.name }}</strong>?
+</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Да, удалить</button>
+</form>
+
+<p>
+    <a href="{% url 'product_detail' product.pk %}">
+        Отмена
+    </a>
+</p>
+{% endblock %}

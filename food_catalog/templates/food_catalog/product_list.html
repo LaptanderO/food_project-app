@@ -1,0 +1,53 @@
+
+{% extends 'food_catalog/base.html' %}
+
+{% block title %}Каталог продуктов{% endblock %}
+
+{% block content %}
+<h1>Каталог продуктов питания</h1>
+
+<form method="get">
+    <input
+        type="text"
+        name="q"
+        placeholder="Поиск продукта..."
+        value="{{ search_query }}"
+    >
+    <button type="submit">Найти</button>
+</form>
+
+<p>
+    <a href="{% url 'product_create' %}">
+        + Добавить новый продукт
+    </a>
+</p>
+
+{% for product in products %}
+    <div class="product">
+        <h2>
+            <a href="{% url 'product_detail' product.pk %}">
+                {{ product.name }}
+            </a>
+        </h2>
+
+        <p>Категория: {{ product.category }}</p>
+        <p>Цена: {{ product.price }} ₽</p>
+        <p>
+            Производитель: {{ product.manufacturer }}
+        </p>
+
+        {% if product.is_available %}
+            <p>В наличии</p>
+        {% else %}
+            <p>Нет в наличии</p>
+        {% endif %}
+
+        <a href="{% url 'product_detail' product.pk %}">
+            Подробнее
+        </a>
+    </div>
+{% empty %}
+    <p>Продукты не найдены.</p>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,22 @@
+
+{% extends 'food_catalog/base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<p>
+    <a href="{% url 'product_list' %}">
+        Отмена
+    </a>
+</p>
+{% endblock %}
